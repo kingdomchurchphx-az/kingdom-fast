@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 Day Fast | Kingdom Church Phoenix</title>
+<meta name="description" content="21 days of fasting and prayer with Kingdom Church Phoenix. January 4 to 24, 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#0a0a0a;background:linear-gradient(180deg,#A9B3F2 0,#CBD3F8 8%,#E6EBFB 22%,#F4F6FE 50%,#fff 100%)}
+.hero{padding:18px}
+.hero img{display:block;width:100%;max-width:1100px;margin:0 auto;border-radius:26px}
+.go{text-align:center;margin:22px 0 0}
+.pill{display:inline-block;background:#0a0a0a;color:#fff;text-decoration:none;padding:13px 30px;border-radius:99px;font-weight:500;font-size:15px}
+.cd{display:flex;justify-content:center;gap:10px;margin:28px 0 6px}
+.cd div{min-width:76px;padding:14px 8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);text-align:center;backdrop-filter:blur(8px)}
+.cd b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1}
+.cd span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.cdl{text-align:center;font-size:13px;opacity:.65}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;opacity:.6}
+h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:clamp(38px,8vw,64px);line-height:1;margin:8px 0 16px;letter-spacing:-1px}
+h2 em{font-style:italic}
+.lead{font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.step{padding:24px;border-radius:24px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(10px)}
+.step i{display:block;font-family:'Bodoni Moda',serif;font-style:normal;font-size:44px;line-height:1;margin-bottom:10px}
+.step b{display:block;font-weight:600;font-size:16px;margin-bottom:2px}
+.step span{font-size:14px;opacity:.75;display:block}
+h3{font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:38px 0 12px;font-weight:500;opacity:.6}
+details.day{border-radius:22px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);margin-bottom:10px;overflow:hidden;backdrop-filter:blur(10px)}
+details.day[open]{background:linear-gradient(135deg,#B8F1F1 0%,#A9B3F2 100%);border-color:transparent}
+details.day.today{outline:2px solid #0a0a0a}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 20px}
+summary::-webkit-details-marker{display:none}
+.n{font-family:'Bodoni Moda',serif;font-size:42px;line-height:1;min-width:58px}
+.w{flex:1;display:block}
+.w b{display:block;font-weight:500;font-size:16px;line-height:1.3}
+.w i{font-style:normal;font-size:12px;opacity:.6}
+.pl{width:30px;height:30px;border-radius:50%;background:rgba(10,10,10,.08);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}
+details[open] .pl{transform:rotate(45deg);background:rgba(255,255,255,.5)}
+.b{padding:0 22px 22px 94px}
+details.t .b{padding-left:22px}
+.ref{font-family:'Bodoni Moda',serif;font-style:italic;font-size:20px;margin:0 0 4px}
+.b p{margin:0 0 6px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.kind{padding:24px;border-radius:24px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(10px)}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.kh b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:28px;line-height:1.05}
+.kh span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.55;text-align:right}
+.kl{margin:0 0 8px;font-size:14px}
+.kl i{font-style:normal;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:#A8EEF0;border-radius:99px;padding:2px 9px;margin-right:8px;font-weight:600}
+.kl i.no{background:#C7CDF7}
+.kw{margin:12px 0 0;font-size:14px;opacity:.75}
+.note{font-size:13px;opacity:.65;margin-top:16px}
+.visit{margin:90px 0 0;padding:80px 22px;text-align:center;background:#C9E9F5 url(radial.jpg) center/cover}
+.visit h2{margin-bottom:8px}
+.btn{display:inline-block;margin-top:14px;padding:13px 30px;border-radius:99px;background:#0a0a0a;color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+footer{text-align:center;padding:24px;font-size:13px;background:#fff}
+footer a{color:#0a0a0a}
+@media(max-width:520px){.b{padding-left:22px}.hero{padding:10px}.hero img{border-radius:18px}}
+</style></head><body>
+<header class="hero">
+  <img src="hero.jpg" alt="21 Day Fast, January 4 to 24, 2027. Kingdom Church">
+  <div class="go"><a class="pill" href="#days">See the 21 days</a></div>
+  <div class="cd" id="cd"><div><b id="cd-d">--</b><span>Days</span></div><div><b id="cd-h">--</b><span>Hours</span></div><div><b id="cd-m">--</b><span>Min</span></div></div>
+  <div class="cdl" id="cdl">until we begin together</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="kicker">Set apart</div>
+  <h2>Start the year <em>with God first.</em></h2>
+  <p class="lead">For three weeks we are giving the first days of 2027 to God. We fast and pray together as one church and ask Him to lead us, strengthen us, and show us what He has for this year. You do not have to do it perfectly. You just have to start, and you do not have to do it alone.</p>
+  <div class="steps">
+    <div class="step"><i>1</i><b>Pick your fast</b><span>Decide what you will give up and for how long. Pray about it before January 4.</span></div>
+    <div class="step"><i>2</i><b>Begin with us</b><span>Join us Sunday, January 3 for Communion Sunday at 9:00 or 11:00 AM. Start your fast Monday.</span></div>
+    <div class="step"><i>3</i><b>Follow daily</b><span>A focus, scripture and prayer for each day below, and on <a href="https://www.instagram.com/kingdomchurchphx/">@kingdomchurchphx</a>.</span></div>
+    <div class="step"><i>4</i><b>Pray together</b><span>Intercession returns Tuesday, January 12 at 8:30 AM, and every Tuesday after.</span></div>
+  </div>
+</section>
+<section id="learn">
+  <div class="kicker">The basics</div>
+  <h2>Fasting, <em>explained.</em></h2>
+  <p class="lead">New to fasting? Start here. Tap any question to open it.</p>
+  <div style="margin-top:20px"><details class="day t"><summary><span class="w"><b>What is fasting?</b></span><span class="pl">+</span></summary><div class="b"><p>Fasting is giving up something, usually food, for a set time so you can give your attention to God. It is not a diet and it is not a way to get God to do something. It is a way to show Him how much you need Him and want Him. (Matthew 6:16-18)</p></div></details><details class="day t"><summary><span class="w"><b>Why do we fast?</b></span><span class="pl">+</span></summary><div class="b"><p>To draw closer to God, to hear His voice more clearly, to humble ourselves, and to pray with focus for our families, our church and our city. When we fast together as a church, we do it in unity. (Joel 2:12, Ezra 8:21-23)</p></div></details><details class="day t"><summary><span class="w"><b>How do I get ready?</b></span><span class="pl">+</span></summary><div class="b"><p>Pray about what God is asking you to give up and for how long. Write it down. Tell someone who can pray with you. Ease off caffeine and heavy foods the few days before, drink plenty of water, and plan the time you will pray and read each day.</p></div></details><details class="day t"><summary><span class="w"><b>What do I do each day?</b></span><span class="pl">+</span></summary><div class="b"><p>Use the time you would normally spend eating or scrolling to pray, read the Word and worship. Open the day&#x27;s card below for the focus, the scripture and a prayer. Keep a journal of what God shows you.</p></div></details><details class="day t"><summary><span class="w"><b>What if I slip or struggle?</b></span><span class="pl">+</span></summary><div class="b"><p>Hunger, headaches and low energy are normal in the first days. Drink water, rest when you need to, and keep going. If you break your fast, ask God to forgive you and start again. This is about your heart, not being perfect.</p></div></details><details class="day t"><summary><span class="w"><b>How do I end the fast?</b></span><span class="pl">+</span></summary><div class="b"><p>Come off slowly. Start with light foods like fruit, soup or vegetables and eat small portions before you go back to your normal meals. Spend time thanking God for what He did in you over the 21 days.</p></div></details><details class="day t"><summary><span class="w"><b>Who should be careful?</b></span><span class="pl">+</span></summary><div class="b"><p>If you take medication, are pregnant or nursing, have diabetes or another health condition, or have a history of disordered eating, talk to your doctor before you fast from food. You can still fast in other ways, like from social media, TV or other things that take your time. Children should not fast from food.</p></div></details></div>
+</section>
+<section>
+  <div class="kicker">Kinds of fast</div>
+  <h2>Pick your <em>fast.</em></h2>
+  <p class="lead">It is less about what you fast and more about your heart. Choose what fits your life, and come with humility, hunger for God and a spirit of prayer.</p>
+  <div style="margin-top:22px"><div class="kinds"><div class="kind"><div class="kh"><b>Daniel fast</b><span>1 to 3 weeks</span></div><p class="kl"><i>Yes</i>Fruits, vegetables, nuts and water.</p><p class="kl"><i class="no">Skip</i>Meat, bread and pastries, fried foods, coffee and tea.</p><p class="kw">Daniel fasted this way for three weeks, so it fits our 21 days well. It cleanses your body while you press into God&#x27;s presence. (Daniel 10:2-3)</p></div><div class="kind"><div class="kh"><b>Partial fast</b><span>Set your own hours</span></div><p class="kl"><i>Yes</i>Normal food after your fasting hours. Pair it with a Daniel fast or cut out one food group.</p><p class="kl"><i class="no">Skip</i>No eating from sunup to sundown, or your own window like 7 AM to 4 PM.</p><p class="kw">The point is to deny your body what it longs for and turn to God instead. (Matthew 6:16-18)</p></div><div class="kind"><div class="kh"><b>Complete fast</b><span>A set number of days</span></div><p class="kl"><i>Yes</i>Water. Some people add juice for energy.</p><p class="kl"><i class="no">Skip</i>All solid food.</p><p class="kw">Decide how many days before you begin. Use the time you would spend eating to pray, read and worship. (Isaiah 58:6)</p></div><div class="kind"><div class="kh"><b>Soul fast</b><span>Any length</span></div><p class="kl"><i>Yes</i>Prayer, the Word and time with God.</p><p class="kl"><i class="no">Skip</i>Something that takes too much of your time, like TV, social media or podcasts.</p><p class="kw">These things are not bad, but they can run your life. Ease back in after the fast.</p></div><div class="kind"><div class="kh"><b>Corporate fast</b><span>What we are doing</span></div><p class="kl"><i>Yes</i>Whatever fast you and your church family choose.</p><p class="kl"><i class="no">Skip</i>Whatever you agree to give up together.</p><p class="kw">Fasting as one body, with set times to pray together. (Acts 13:2-3, Matthew 18:20)</p></div><div class="kind"><div class="kh"><b>Absolute fast</b><span>Very short only</span></div><p class="kl"><i>Yes</i>Prayer and rest. Nothing else.</p><p class="kl"><i class="no">Skip</i>Food and water.</p><p class="kw">Only for very short periods and not for anyone with a medical condition. We are not asking anyone to do this one. (Esther 4:16)</p></div></div></div>
+  <p class="note">If you take medication or have a health condition, talk with your doctor before you fast from food.</p>
+</section>
+<section id="days">
+  <div class="kicker">Daily guide</div>
+  <h2>Your <em>21 days.</em></h2>
+  <p class="lead">Tap a day to open it.</p>
+  <h3>Week 1</h3><details class="day"><summary><span class="n">01</span><span class="w"><b>Acknowledge Him as Lord &amp; Savior</b><i>Monday, January 4</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Colossians 2:6-7</p><p>Thank God for your salvation. Reflect on when you first received Christ. Pray to be rooted deeper in Him and commit to walking in faith with thanksgiving.</p></div></details><details class="day"><summary><span class="n">02</span><span class="w"><b>Grow Your Relationship with God</b><i>Tuesday, January 5</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Matthew 6:33</p><p>Examine your priorities. What are you seeking first? Ask God to help you put Him first in every area of your life and surrender your worries about provision.</p></div></details><details class="day"><summary><span class="n">03</span><span class="w"><b>Pray for Our Government</b><i>Wednesday, January 6</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">1 Timothy 2:1-2</p><p>Pray for our President, Congress and local leaders. Ask for wisdom, integrity and godly counsel, and for peace so we can live godly lives freely.</p></div></details><details class="day"><summary><span class="n">04</span><span class="w"><b>Defeat Depression</b><i>Thursday, January 7</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Deuteronomy 31:8</p><p>Declare God&#x27;s presence over your life. If you are struggling with discouragement, remind yourself that He goes before you and will never leave you. Pray for renewed hope and joy.</p></div></details><details class="day"><summary><span class="n">05</span><span class="w"><b>Pray for Our Pastors</b><i>Friday, January 8</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">1 Timothy 5:17</p><p>Pray for strength, wisdom, fresh revelation and protection for our pastors and their families. Thank God for their faithful service.</p></div></details><details class="day"><summary><span class="n">06</span><span class="w"><b>Pray for the Children</b><i>Saturday, January 9</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Proverbs 22:6</p><p>Pray for the children in your life and in our church. Ask God to protect their hearts and minds and to give parents and teachers wisdom.</p></div></details><details class="day"><summary><span class="n">07</span><span class="w"><b>Receive His Healing Power</b><i>Sunday, January 10</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">James 5:14-15</p><p>Pray for healing in your body, mind and spirit. Lift up those who are sick and believe God for miracles.</p></div></details><h3>Week 2</h3><details class="day"><summary><span class="n">08</span><span class="w"><b>Pray for Wisdom</b><i>Monday, January 11</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Proverbs 19:21-22</p><p>Surrender your plans to God. Ask for His wisdom in the decisions you are facing and for discernment to know His voice.</p></div></details><details class="day"><summary><span class="n">09</span><span class="w"><b>Pray for Parents</b><i>Tuesday, January 12</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Deuteronomy 6:6-7</p><p>Pray for parents to model faith at home. Ask God to give them consistency in teaching their children His word in everyday moments.</p></div></details><details class="day"><summary><span class="n">10</span><span class="w"><b>Pray for Salvation for the Lost</b><i>Wednesday, January 13</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Acts 26:18</p><p>Pray for specific people who do not know Jesus. Ask God to open their eyes, to give you opportunities to share your faith, and to give you boldness and compassion.</p></div></details><details class="day"><summary><span class="n">11</span><span class="w"><b>Financial Freedom &amp; Breakthrough</b><i>Thursday, January 14</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Philippians 4:19</p><p>Trust God as your provider. Pray for breakthrough in your finances and wisdom in stewardship.</p></div></details><details class="day"><summary><span class="n">12</span><span class="w"><b>Pray for Church Leadership</b><i>Friday, January 15</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Hebrews 13:18</p><p>Pray for all ministry leaders at Kingdom Church. Ask God to give them integrity, unity and anointing in their service.</p></div></details><details class="day"><summary><span class="n">13</span><span class="w"><b>Trust His Process</b><i>Saturday, January 16</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Joshua 1:9</p><p>Where you are waiting or uncertain, trust God&#x27;s process. Be strong and courageous, and remember He is with you everywhere you go.</p></div></details><details class="day"><summary><span class="n">14</span><span class="w"><b>Pray for Health</b><i>Sunday, January 17</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Jeremiah 30:17</p><p>Pray for restoration of health, physical, emotional and spiritual. Declare wholeness over your body and mind.</p></div></details><h3>Week 3</h3><details class="day"><summary><span class="n">15</span><span class="w"><b>Pray for Relationships</b><i>Monday, January 18</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">1 Peter 4:8</p><p>Pray for your family, friends and church family. Ask God to help you love fervently, choose forgiveness and heal what is broken.</p></div></details><details class="day"><summary><span class="n">16</span><span class="w"><b>Blessed to Be a Blessing</b><i>Tuesday, January 19</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Philippians 2:3-4</p><p>Ask God to show you who you can bless today. Pray for a humble heart and look for a way to meet someone else&#x27;s need.</p></div></details><details class="day"><summary><span class="n">17</span><span class="w"><b>Pray for God&#x27;s Guidance</b><i>Wednesday, January 20</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Psalm 25:4-5</p><p>Ask God to show you His ways and teach you His paths. Pray for guidance in specific decisions and wait on Him with expectation.</p></div></details><details class="day"><summary><span class="n">18</span><span class="w"><b>Stay the Course</b><i>Thursday, January 21</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Hebrews 12:1-2</p><p>Do not give up. Lay aside anything weighing you down, run with endurance and keep your eyes on Jesus.</p></div></details><details class="day"><summary><span class="n">19</span><span class="w"><b>Pray for Patience</b><i>Friday, January 22</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Philippians 4:6</p><p>Bring everything to God in prayer with thanksgiving instead of worry. Ask for patience while you wait and practice gratitude.</p></div></details><details class="day"><summary><span class="n">20</span><span class="w"><b>Pray for Unity</b><i>Saturday, January 23</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">1 Corinthians 1:10</p><p>Pray for unity in your church, family and community. Ask God to remove division and help you be a peacemaker.</p></div></details><details class="day"><summary><span class="n">21</span><span class="w"><b>Promotion</b><i>Sunday, January 24</i></span><span class="pl">+</span></summary><div class="b"><p class="ref">Daniel 3:28-30</p><p>Thank God for His faithfulness through this fast. Trust Him to elevate you in His timing and expect breakthrough and advancement.</p></div></details>
+</section>
+</div>
+<div class="visit">
+  <div class="kicker">Join us in person</div>
+  <h2>Sundays <em>9:00 &amp; 11:00 AM</em></h2>
+  <p>11640 N. 19th Ave., Phoenix, AZ 85029</p>
+  <a class="btn" href="https://www.kingdom.church/">Plan your visit</a>
+</div>
+<footer><a href="https://www.kingdom.church/">kingdom.church</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/kingdomchurchphx/">@kingdomchurchphx</a></footer>
+<script>
+(function(){
+  var start=new Date(2027,0,4,0,0,0),end=new Date(2027,0,25,0,0,0);
+  var cdl=document.getElementById('cdl');
+  function tick(){
+    var n=new Date();
+    if(n<start){var s=Math.floor((start-n)/1000);
+      document.getElementById('cd-d').textContent=Math.floor(s/86400);
+      document.getElementById('cd-h').textContent=Math.floor(s%86400/3600);
+      document.getElementById('cd-m').textContent=Math.floor(s%3600/60);}
+    else if(n<end){var day=Math.floor((n-start)/86400000)+1;
+      document.getElementById('cd').style.display='none';cdl.textContent='Today is Day '+day+' of 21';
+      var c=document.querySelectorAll('details.day:not(.t)')[day-1];if(c&&!c.classList.contains('today')){c.classList.add('today');c.open=true;}}
+    else{document.getElementById('cd').style.display='none';cdl.textContent='Thank you for fasting with us';}
+  }
+  tick();setInterval(tick,30000);
+})();
+</script>
+</body></html>
