@@ -59,7 +59,28 @@ details.t .b{padding-left:22px}
 footer{text-align:center;padding:24px;font-size:13px;background:#fff}
 footer a{color:#0a0a0a}
 @media(max-width:520px){.b{padding-left:22px}.hero{padding:10px}.hero img{border-radius:18px}}
-</style></head><body>
+.remind{margin-top:26px;padding:26px;border-radius:24px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(10px);text-align:center}.remind b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:26px;margin-bottom:4px}.remind span{display:block;font-size:15px;opacity:.75}.remind button{border:0;cursor:pointer;font-family:inherit}
+</style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  await OneSignal.init({
+    appId:"1a8ae95d-87fe-416d-8f13-234794c47e70",
+    serviceWorkerPath:"/kingdom-fast/OneSignalSDKWorker.js",
+    serviceWorkerParam:{scope:"/kingdom-fast/"},
+    promptOptions:{slidedown:{prompts:[]}}
+  });
+  window.__os=OneSignal;
+  var b=document.getElementById("remind-btn");
+  function sync(){var on=OneSignal.User.PushSubscription.optedIn;if(b)b.textContent=on?"Daily reminders are on":"Get a daily reminder";}
+  OneSignal.User.PushSubscription.addEventListener("change",sync);sync();
+});
+function askReminders(){
+  if(!window.__os){alert("Reminders are still loading. Try again in a moment.");return;}
+  window.__os.Notifications.requestPermission();
+}
+</script>
+</head><body>
 <header class="hero">
   <img src="hero.jpg" alt="21 Day Fast, January 4 to 24, 2027. Kingdom Church">
   <div class="go"><a class="pill" href="#days">See the 21 days</a></div>
@@ -77,6 +98,9 @@ footer a{color:#0a0a0a}
     <div class="step"><i>3</i><b>Follow daily</b><span>A focus, scripture and prayer for each day below, and on <a href="https://www.instagram.com/kingdomchurchphx/">@kingdomchurchphx</a>.</span></div>
     <div class="step"><i>4</i><b>Pray together</b><span>Intercession returns Tuesday, January 12 at 8:30 AM, and every Tuesday after.</span></div>
   </div>
+</section>
+<section>
+  <div class="remind"><b>Get a reminder each day</b><span>Allow notifications and we will send you the day's focus and scripture.</span><button class="btn" id="remind-btn" onclick="askReminders()">Get a daily reminder</button></div>
 </section>
 <section id="learn">
   <div class="kicker">The basics</div>
