@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21 Day Fast | Kingdom Church Phoenix</title>
 <meta name="description" content="21 days of fasting and prayer with Kingdom Church Phoenix. January 4 to 24, 2027.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -76,6 +77,9 @@ OneSignalDeferred.push(async function(OneSignal){
   OneSignal.User.PushSubscription.addEventListener("change",sync);sync();
 });
 function askReminders(){
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var home=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  if(ios&&!home){var h=document.getElementById("ios-how");h.style.fontWeight="600";h.style.opacity="1";h.scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(!window.__os){alert("Reminders are still loading. Try again in a moment.");return;}
   window.__os.Notifications.requestPermission();
 }
@@ -100,7 +104,7 @@ function askReminders(){
   </div>
 </section>
 <section>
-  <div class="remind"><b>Get a reminder each day</b><span>Allow notifications and we will send you the day's focus and scripture.</span><button class="btn" id="remind-btn" onclick="askReminders()">Get a daily reminder</button></div>
+  <div class="remind"><b>Get a reminder each day</b><span>Allow notifications and we will send you the day's focus and scripture.</span><button class="btn" id="remind-btn" onclick="askReminders()">Get a daily reminder</button><span id="ios-how" style="margin-top:14px">On iPhone: tap Share in Safari, then Add to Home Screen. Open 21 Day Fast from your Home Screen and tap the button there.</span></div>
 </section>
 <section id="learn">
   <div class="kicker">The basics</div>
