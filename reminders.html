@@ -18,7 +18,7 @@ p{margin:0 0 16px}
 .pick button{display:flex;align-items:center;gap:18px;width:100%;min-height:92px;padding:20px 24px;border:0;border-radius:24px;background:#fff;color:#0a0a0a;font:600 21px Poppins,sans-serif;text-align:left;cursor:pointer}
 .pick svg{flex:none;width:34px;height:34px}
 .pick button:hover{background:#0a0a0a;color:#fff}
-:focus-visible:not(h1){outline:3px solid #0a0a0a;outline-offset:3px}
+:focus-visible:not(h1):not(h2){outline:3px solid #0a0a0a;outline-offset:3px}
 ol{list-style:none;margin:24px 0;padding:0;counter-reset:s;display:grid;gap:12px}
 ol li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:20px;padding:18px 20px}
 ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;line-height:1;min-width:26px}
@@ -33,6 +33,11 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 .cd span{font-size:14px}
 .cdl{font-size:16px;text-align:center;margin:0}
 .timer{margin-top:28px}
+dialog{border:0;border-radius:28px;padding:34px 26px 26px;width:calc(100% - 40px);max-width:420px;text-align:center;color:#0a0a0a;background:#fff}
+dialog::backdrop{background:rgba(10,10,10,.55)}
+dialog svg{width:64px;height:64px;margin:0 auto 14px;display:block}
+dialog h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;margin:0 0 12px;outline:0}
+dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;background:none;font:500 17px Poppins,sans-serif;color:#0a0a0a;text-decoration:underline;cursor:pointer}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head><body><main>
@@ -53,13 +58,15 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 <li><span>Tap <b>Turn on reminders</b>, then <b>Allow</b>.</span></li></ol>
 <p class="sm">Your iPhone needs iOS 16.4 or newer. To update, go to Settings, General, Software Update.</p></section>
 
-<section id="v-android" hidden><h1 tabindex="-1">Turn on <em>reminders.</em></h1>
+<section id="v-android" hidden><h1 tabindex="-1" id="onh">Turn on <em>reminders.</em></h1>
 <p id="ptap">Tap the button. When your phone asks, tap <b>Allow</b>.</p>
 <button class="big" id="on">Turn on reminders</button>
 <div class="msg" id="pmsg" role="status" hidden></div>
 <a class="big" id="read" href="./#days" style="margin-top:16px" hidden>Read the 21 days</a></section>
 
 <div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
+<dialog id="pop" aria-labelledby="pop-h"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#A8EEF0"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="pop-h" tabindex="-1" autofocus></h2><p id="pop-p"></p><a class="big" href="./#days">Read the 21 days</a><button class="plain" id="pop-x">Close</button></dialog>
 </main>
 <script>
 var APP="1a8ae95d-87fe-416d-8f13-234794c47e70",$=function(i){return document.getElementById(i)},OS=null;
@@ -78,12 +85,18 @@ addEventListener("hashchange",show);show();
 function t(){var n=Date.now();if(n<a){var s=Math.floor((a-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
 else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21":"Thank you for fasting with us"}}
 t();setInterval(t,1000)})();
-function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;say($("pmsg"),"You're all set. Your reminder comes at 6:00 AM each day of the fast.");return true}return false}
+function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
+  if(!popped){popped=true;if(location.hash!=="#android")location.hash="android";popup(tapped)}return true}return false}
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(O){
   try{await O.init({appId:APP,serviceWorkerPath:"/kingdom-fast/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/kingdom-fast/"},promptOptions:{slidedown:{prompts:[]}}})}catch(x){initErr="init "+String(x&&x.message||x);return}
   OS=O;O.User.PushSubscription.addEventListener("change",done);done();
 });
+var popped=false,tapped=false;
+function popup(fresh){$("pop-h").textContent=fresh?"You're registered!":"This phone is already registered.";
+  $("pop-p").textContent=fresh?"Your daily fast reminders are on. They come at 6:00 AM, January 4 to 24.":"You're getting the daily fast reminders at 6:00 AM, January 4 to 24. You don't need to sign up again.";
+  if($("pop").showModal&&!$("pop").open)$("pop").showModal()}
+$("pop-x").onclick=function(){$("pop").close()};
 var initErr="",lastErr="";
 ["error","warn"].forEach(function(k){var o=console[k];console[k]=function(){try{lastErr=[].map.call(arguments,function(a){return a&&a.message||(typeof a==="string"?a.replace(/%c|color:[^;]*;?/g,""):"")}).join(" ").trim().slice(0,110)||lastErr}catch(x){}return o.apply(console,arguments)}});
 function wait(ms){return new Promise(function(k){setTimeout(k,ms)})}
@@ -92,7 +105,7 @@ $("on").onclick=function(){
   if(ios&&!home){location.hash="iphone";return}
   if(!("Notification" in window)){say($("pmsg"),ios?"This icon was saved without web app mode. Delete it, add it again, and leave Open as Web App on.":"This browser can't send reminders. Open this page in Chrome.");return}
   if(Notification.permission==="denied"){say($("pmsg"),ios?"Notifications are off. Go to Settings, Notifications, 21 Day Fast, turn on Allow Notifications, then come back.":"Notifications are blocked for this site. Turn them on in your phone's settings.");return}
-  var b=$("on"),asked;b.disabled=true;b.textContent="Turning on...";$("pmsg").hidden=true;
+  var b=$("on"),asked;tapped=true;b.disabled=true;b.textContent="Turning on...";$("pmsg").hidden=true;
   try{asked=Notification.requestPermission()}catch(x){asked=Promise.reject(x)}
   finish(asked,b);
 };
@@ -106,7 +119,7 @@ async function finish(asked,b){
     step="signup";if(!done()){await limit(OS.Notifications.requestPermission(),30000,"signup");if(!OS.User.PushSubscription.optedIn)await limit(OS.User.PushSubscription.optIn(),10000,"optin")}
     step="confirm";for(var j=0;j<40&&!done();j++)await wait(500);
     if(!done())throw new Error("no id"+(lastErr?", "+lastErr:""));
-  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,150)+", v3)")}
+  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,150)+", v4)")}
   finally{b.disabled=false;b.textContent="Turn on reminders"}
 }
 </script></body></html>
