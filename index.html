@@ -14,7 +14,7 @@ body{margin:0;font-family:Poppins,system-ui,sans-serif;font-size:16px;line-heigh
 .pill{display:inline-block;background:#0a0a0a;color:#fff;text-decoration:none;padding:13px 30px;border-radius:99px;font-weight:500;font-size:15px}
 .cd{display:flex;justify-content:center;gap:10px;margin:28px 0 6px}
 .cd div{min-width:76px;padding:14px 8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);text-align:center;backdrop-filter:blur(8px)}
-.cd b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1}
+.cd b{font-variant-numeric:tabular-nums;display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1}
 .cd span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.65}
 .cdl{text-align:center;font-size:13px;opacity:.65}
 .wrap{max-width:800px;margin:0 auto;padding:0 20px}
@@ -59,7 +59,7 @@ details.t .b{padding-left:22px}
 .btn{display:inline-block;margin-top:14px;padding:13px 30px;border-radius:99px;background:#0a0a0a;color:#fff;text-decoration:none;font-weight:500;font-size:15px}
 footer{text-align:center;padding:24px;font-size:13px;background:#fff}
 footer a{color:#0a0a0a}
-@media(max-width:520px){.b{padding-left:22px}.hero{padding:10px}.hero img{border-radius:18px}}
+@media(max-width:520px){.cd{gap:8px;padding:0 12px}.cd div{min-width:0;flex:1}.b{padding-left:22px}.hero{padding:10px}.hero img{border-radius:18px}}
 .remind{margin-top:26px;padding:26px;border-radius:24px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(10px);text-align:center}.remind b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:26px;margin-bottom:4px}.remind span{display:block;font-size:15px;opacity:.75}.remind button{border:0;cursor:pointer;font-family:inherit}
 </style><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -85,7 +85,7 @@ function askReminders(){
 <header class="hero">
   <img src="hero.jpg" alt="21 Day Fast, January 4 to 24, 2027. Kingdom Church">
   <div class="go"><a class="pill" href="#days">See the 21 days</a></div>
-  <div class="cd" id="cd"><div><b id="cd-d">--</b><span>Days</span></div><div><b id="cd-h">--</b><span>Hours</span></div><div><b id="cd-m">--</b><span>Min</span></div></div>
+  <div class="cd" id="cd"><div><b id="cd-d">--</b><span>Days</span></div><div><b id="cd-h">--</b><span>Hours</span></div><div><b id="cd-m">--</b><span>Min</span></div><div><b id="cd-s">--</b><span>Sec</span></div></div>
   <div class="cdl" id="cdl">until we begin together</div>
 </header>
 <div class="wrap">
@@ -139,13 +139,14 @@ function askReminders(){
     if(n<start){var s=Math.floor((start-n)/1000);
       document.getElementById('cd-d').textContent=Math.floor(s/86400);
       document.getElementById('cd-h').textContent=Math.floor(s%86400/3600);
-      document.getElementById('cd-m').textContent=Math.floor(s%3600/60);}
+      document.getElementById('cd-m').textContent=Math.floor(s%3600/60);
+      document.getElementById('cd-s').textContent=s%60;}
     else if(n<end){var day=Math.floor((n-start)/86400000)+1;
       document.getElementById('cd').style.display='none';cdl.textContent='Today is Day '+day+' of 21';
       var c=document.querySelectorAll('details.day:not(.t)')[day-1];if(c&&!c.classList.contains('today')){c.classList.add('today');c.open=true;}}
     else{document.getElementById('cd').style.display='none';cdl.textContent='Thank you for fasting with us';}
   }
-  tick();setInterval(tick,30000);
+  tick();setInterval(tick,1000);
   // reminders link to #days (opens today's card during the fast) or #day-N
   function openDay(){
     var h=location.hash,n=new Date(),d=null,m=h.match(/^#day-(\d+)$/);
