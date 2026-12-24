@@ -77,11 +77,9 @@ OneSignalDeferred.push(async function(OneSignal){
   OneSignal.User.PushSubscription.addEventListener("change",sync);sync();
 });
 function askReminders(){
-  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var home=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
-  if(ios&&!home){var h=document.getElementById("ios-how");h.style.fontWeight="600";h.style.opacity="1";h.scrollIntoView({behavior:"smooth",block:"center"});return;}
-  if(!window.__os){alert("Reminders are still loading. Try again in a moment.");return;}
-  window.__os.Notifications.requestPermission();
+  if(home&&window.__os&&window.Notification&&Notification.permission!=="denied"){window.__os.Notifications.requestPermission();return false;}
+  return true;
 }
 </script>
 </head><body>
@@ -104,7 +102,7 @@ function askReminders(){
   </div>
 </section>
 <section>
-  <div class="remind"><b>Get a reminder each day</b><span>Allow notifications and we will send you the day's focus and scripture.</span><button class="btn" id="remind-btn" onclick="askReminders()">Get a daily reminder</button><span id="ios-how" style="margin-top:14px">On iPhone: tap Share in Safari, then Add to Home Screen. Open 21 Day Fast from your Home Screen and tap the button there.</span></div>
+  <div class="remind"><b>Get a reminder each day</b><span>The day's focus and scripture, each morning, on your phone or by email.</span><a class="btn" id="remind-btn" href="reminders.html" onclick="return askReminders()">Get a daily reminder</a></div>
 </section>
 <section id="learn">
   <div class="kicker">The basics</div>
