@@ -27,6 +27,12 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 .msg{background:#fff;border-radius:16px;padding:16px 20px;margin:16px 0 0}
 .sm{font-size:16px;margin-top:18px}
 .warn{background:#fff;border:2px solid #0a0a0a;border-radius:16px;padding:16px 20px;margin-top:18px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 8px}
+.cd div{background:rgba(255,255,255,.6);border-radius:18px;padding:14px 4px;text-align:center}
+.cd b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.cd span{font-size:14px}
+.cdl{font-size:16px;text-align:center;margin:0}
+.timer{margin-top:28px}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head><body><main>
@@ -44,14 +50,16 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 <ol><li><span>Tap <b>Share</b>, the square with the arrow pointing up. If you don't see it, tap the <b>three dots</b> first.</span></li>
 <li><span>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li>
 <li><span>Open <b>21 Day Fast</b> from your Home Screen.</span></li>
-<li><span>Tap <b>Get a daily reminder</b>, then <b>Allow</b>.</span></li></ol>
+<li><span>Tap <b>Turn on reminders</b>, then <b>Allow</b>.</span></li></ol>
 <p class="sm">Your iPhone needs iOS 16.4 or newer. To update, go to Settings, General, Software Update.</p></section>
 
 <section id="v-android" hidden><h1 tabindex="-1">Turn on <em>reminders.</em></h1>
-<p>Tap the button. When your phone asks, tap <b>Allow</b>.</p>
+<p id="ptap">Tap the button. When your phone asks, tap <b>Allow</b>.</p>
 <button class="big" id="on">Turn on reminders</button>
-<div class="msg" id="pmsg" role="status" hidden></div></section>
+<div class="msg" id="pmsg" role="status" hidden></div>
+<a class="big" id="read" href="./#days" style="margin-top:16px" hidden>Read the 21 days</a></section>
 
+<div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
 </main>
 <script>
 var APP="1a8ae95d-87fe-416d-8f13-234794c47e70",$=function(i){return document.getElementById(i)},OS=null;
@@ -60,23 +68,33 @@ var home=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
 if(/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent))$("inapp").hidden=false;
 function say(el,t){el.textContent=t;el.hidden=false}
 function show(){var v=location.hash.slice(1);if(["iphone","android"].indexOf(v)<0)v="pick";
-  if(v==="iphone"&&ios&&home)v="android";
+  if(home)v="android";
   ["pick","iphone","android"].forEach(function(k){$("v-"+k).hidden=k!==v});
-  $("back").hidden=v==="pick";$("home").hidden=v!=="pick";scrollTo(0,0);if(v!=="pick")document.querySelector("#v-"+v+" h1").focus()}
+  $("back").hidden=home||v==="pick";$("home").hidden=!$("back").hidden;scrollTo(0,0);if(v!=="pick")document.querySelector("#v-"+v+" h1").focus()}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(e){e.preventDefault();location.hash=b.dataset.go}});
 $("back").onclick=function(){location.hash=""};
 addEventListener("hashchange",show);show();
+(function(){var a=Date.UTC(2027,0,4,7),z=Date.UTC(2027,0,25,7);
+function t(){var n=Date.now();if(n<a){var s=Math.floor((a-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
+else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21":"Thank you for fasting with us"}}
+t();setInterval(t,1000)})();
+function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;say($("pmsg"),"You're all set. Your reminder comes at 6:00 AM each day of the fast.");return true}return false}
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(O){
   await O.init({appId:APP,serviceWorkerPath:"/kingdom-fast/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/kingdom-fast/"},promptOptions:{slidedown:{prompts:[]}}});
-  OS=O;function s(){if(O.User.PushSubscription.optedIn){$("on").hidden=true;say($("pmsg"),"You're all set. Your first reminder comes Monday, January 4 at 6:00 AM.")}}
-  O.User.PushSubscription.addEventListener("change",s);s();
+  OS=O;O.User.PushSubscription.addEventListener("change",done);done();
 });
 $("on").onclick=async function(){
   if(ios&&!home){location.hash="iphone";return}
   if(!("Notification" in window)){say($("pmsg"),"This browser can't send reminders. Open this page in Chrome.");return}
   if(!OS){say($("pmsg"),"Still loading. Wait a few seconds and tap again.");return}
   if(Notification.permission==="denied"){say($("pmsg"),"Notifications are blocked for this site. Turn them on in your phone's settings.");return}
-  await OS.Notifications.requestPermission();if(Notification.permission==="granted")await OS.User.PushSubscription.optIn();
+  var b=$("on");b.disabled=true;b.textContent="Turning on...";
+  try{await OS.Notifications.requestPermission();
+    if(Notification.permission==="granted"){await OS.User.PushSubscription.optIn();for(var i=0;i<40&&!done();i++)await new Promise(function(k){setTimeout(k,500)});
+      if(!done())say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button one more time.")}
+    else say($("pmsg"),"You need to tap Allow for reminders to work. Tap the button to try again.");
+  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button one more time.")}
+  b.disabled=false;b.textContent="Turn on reminders";
 };
 </script></body></html>

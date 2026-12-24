@@ -77,8 +77,7 @@ OneSignalDeferred.push(async function(OneSignal){
   OneSignal.User.PushSubscription.addEventListener("change",sync);sync();
 });
 function askReminders(){
-  var home=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
-  if(home&&window.__os&&window.Notification&&Notification.permission!=="denied"){window.__os.Notifications.requestPermission();return false;}
+  if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.href="reminders.html#android";return false;}
   return true;
 }
 </script>
