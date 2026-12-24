@@ -33,6 +33,8 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 .cd span{font-size:14px}
 .cdl{font-size:16px;text-align:center;margin:0}
 .timer{margin-top:28px}
+.off{display:block;margin:10px auto 0;padding:14px 20px;border:0;background:none;font:500 17px Poppins,sans-serif;color:#0a0a0a;text-decoration:underline;cursor:pointer}
+.foot{font-size:16px;text-align:center;margin:24px 0 0}
 dialog{border:0;border-radius:28px;padding:34px 26px 26px;width:calc(100% - 40px);max-width:420px;text-align:center;color:#0a0a0a;background:#fff}
 dialog::backdrop{background:rgba(10,10,10,.55)}
 dialog svg{width:64px;height:64px;margin:0 auto 14px;display:block}
@@ -62,9 +64,11 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <p id="ptap">Tap the button. When your phone asks, tap <b>Allow</b>.</p>
 <button class="big" id="on">Turn on reminders</button>
 <div class="msg" id="pmsg" role="status" hidden></div>
-<a class="big" id="read" href="./#days" style="margin-top:16px" hidden>Read the 21 days</a></section>
+<a class="big" id="read" href="./#days" style="margin-top:16px" hidden>Read the 21 days</a>
+<button class="off" id="off" hidden>Turn off reminders</button></section>
 
 <div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
+<p class="foot" id="foot">You can turn reminders off any time. On iPhone, open 21 Day Fast from your Home Screen. On Android, come back to this page.</p>
 <dialog id="pop" aria-labelledby="pop-h"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#A8EEF0"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h2 id="pop-h" tabindex="-1" autofocus></h2><p id="pop-p"></p><a class="big" href="./#days">Read the 21 days</a><button class="plain" id="pop-x">Close</button></dialog>
 </main>
@@ -85,7 +89,7 @@ addEventListener("hashchange",show);show();
 function t(){var n=Date.now();if(n<a){var s=Math.floor((a-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
 else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21":"Thank you for fasting with us"}}
 t();setInterval(t,1000)})();
-function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
+function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("off").hidden=false;$("foot").hidden=true;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
   if(!popped){popped=true;if(location.hash!=="#android")location.hash="android";popup(tapped)}return true}return false}
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(O){
@@ -96,6 +100,13 @@ var popped=false,tapped=false;
 function popup(fresh){$("pop-h").textContent=fresh?"You're registered!":"This phone is already registered.";
   $("pop-p").textContent=fresh?"Your daily fast reminders are on. They come at 6:00 AM, January 4 to 24.":"You're getting the daily fast reminders at 6:00 AM, January 4 to 24. You don't need to sign up again.";
   if($("pop").showModal&&!$("pop").open)$("pop").showModal()}
+$("off").onclick=async function(){
+  var b=$("off");b.disabled=true;b.textContent="Turning off...";
+  try{await limit(OS.User.PushSubscription.optOut(),15000,"off");
+    b.hidden=true;$("read").hidden=true;$("on").hidden=false;$("ptap").hidden=true;$("foot").hidden=true;$("onh").innerHTML="Reminders are <em>off.</em>";
+    say($("pmsg"),"You won't get any more fast reminders on this phone. Tap the button if you change your mind.");popped=false;tapped=false}
+  catch(x){say($("pmsg"),"That didn't work. Go to your phone's Settings, Notifications, 21 Day Fast, and turn off Allow Notifications.")}
+  b.disabled=false;b.textContent="Turn off reminders"};
 $("pop-x").onclick=function(){$("pop").close()};
 var initErr="",lastErr="";
 ["error","warn"].forEach(function(k){var o=console[k];console[k]=function(){try{lastErr=[].map.call(arguments,function(a){return a&&a.message||(typeof a==="string"?a.replace(/%c|color:[^;]*;?/g,""):"")}).join(" ").trim().slice(0,110)||lastErr}catch(x){}return o.apply(console,arguments)}});
@@ -119,7 +130,7 @@ async function finish(asked,b){
     step="signup";if(!done()){await limit(OS.Notifications.requestPermission(),30000,"signup");if(!OS.User.PushSubscription.optedIn)await limit(OS.User.PushSubscription.optIn(),10000,"optin")}
     step="confirm";for(var j=0;j<40&&!done();j++)await wait(500);
     if(!done())throw new Error("no id"+(lastErr?", "+lastErr:""));
-  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,150)+", v4)")}
+  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,150)+", v5)")}
   finally{b.disabled=false;b.textContent="Turn on reminders"}
 }
 </script></body></html>
