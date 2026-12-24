@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Reminders | Kingdom Fast</title>
-<meta name="description" content="Get the day's focus and scripture each morning of the Kingdom Church fast, on your phone.">
+<meta name="description" content="Get the day's focus and scripture at 5:00 AM each day of the Kingdom Church fast, on your phone.">
 <meta name="apple-mobile-web-app-title" content="Kingdom Fast"><meta name="application-name" content="Kingdom Fast"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <div class="top"><a href="./" id="home">Back to the fast</a><button id="back" hidden>Back</button></div>
 
 <section id="v-pick"><h1 tabindex="-1">Get a <em>daily reminder.</em></h1>
-<p>The day's focus and scripture, each morning from January 4 to 24. What phone do you have?</p>
+<p>We fast from 5:00 AM to 5:00 PM, January 4 to 24. Get the day's focus and scripture at 5:00 AM. What phone do you have?</p>
 <div class="pick">
 <button data-go="iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3" stroke-linecap="round"/></svg>iPhone</button>
 <button data-go="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="5" r=".7" fill="currentColor"/></svg>Android</button>
@@ -69,7 +69,7 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <details class="help" id="help" hidden><summary>Didn't get a notification?</summary><p id="help-t"></p></details>
 <button class="off" id="off" hidden>Turn off reminders</button></section>
 
-<div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
+<div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4 at 5:00 AM</p></div>
 <p class="foot" id="foot">You can turn reminders off any time. On iPhone, open Kingdom Fast from your Home Screen. On Android, come back to this page.</p>
 <dialog id="pop" aria-labelledby="pop-h"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#A8EEF0"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h2 id="pop-h" tabindex="-1" autofocus></h2><p id="pop-p"></p><a class="big" href="./#days">Read the 21 days</a><button class="plain" id="pop-x">Close</button></dialog>
@@ -87,11 +87,11 @@ function show(){var v=location.hash.slice(1);if(["iphone","android"].indexOf(v)<
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(e){e.preventDefault();location.hash=b.dataset.go}});
 $("back").onclick=function(){location.hash=""};
 addEventListener("hashchange",show);show();
-(function(){var a=Date.UTC(2027,0,4,7),z=Date.UTC(2027,0,25,7);
-function t(){var n=Date.now();if(n<a){var s=Math.floor((a-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
-else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21":"Thank you for fasting with us"}}
+(function(){var b=Date.UTC(2027,0,4,12),a=Date.UTC(2027,0,4,7),z=Date.UTC(2027,0,25,7);
+function t(){var n=Date.now();if(n<b){var s=Math.floor((b-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
+else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21. We fast from 5:00 AM to 5:00 PM.":"Thank you for fasting with us"}}
 t();setInterval(t,1000)})();
-function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("off").hidden=false;$("help").hidden=false;$("help-t").innerHTML=ios?"You should get one within a minute of signing up. If not, turn off Focus or Do Not Disturb. Then go to <b>Settings, Notifications, Kingdom Fast</b> and turn on <b>Allow Notifications</b>.":"You should get one within a minute of signing up. If not, turn off Do Not Disturb. Then go to your phone's <b>Settings, Apps, Chrome, Notifications</b> and turn them on. On that same screen, make sure <b>kingdomchurchphx-az.github.io</b> is on too.";$("foot").hidden=true;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
+function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("off").hidden=false;$("help").hidden=false;$("help-t").innerHTML=ios?"You should get one within a minute of signing up. If not, turn off Focus or Do Not Disturb. Then go to <b>Settings, Notifications, Kingdom Fast</b> and turn on <b>Allow Notifications</b>.":"You should get one within a minute of signing up. If not, turn off Do Not Disturb. Then go to your phone's <b>Settings, Apps, Chrome, Notifications</b> and turn them on. On that same screen, make sure <b>kingdomchurchphx-az.github.io</b> is on too.";$("foot").hidden=true;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 5:00 AM each day of the fast, January 4 to 24.");
   if(!popped){popped=true;if(location.hash!=="#android")location.hash="android";popup(tapped)}return true}return false}
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(O){
@@ -100,7 +100,7 @@ OneSignalDeferred.push(async function(O){
 });
 var popped=false,tapped=false;
 function popup(fresh){$("pop-h").textContent=fresh?"You're registered!":"This phone is already registered.";
-  $("pop-p").textContent=fresh?"Your daily fast reminders are on. They come at 6:00 AM, January 4 to 24.":"You're getting the daily fast reminders at 6:00 AM, January 4 to 24. You don't need to sign up again.";
+  $("pop-p").textContent=fresh?"Your daily fast reminders are on. They come at 5:00 AM, January 4 to 24.":"You're getting the daily fast reminders at 5:00 AM, January 4 to 24. You don't need to sign up again.";
   if($("pop").showModal&&!$("pop").open)$("pop").showModal()}
 $("off").onclick=async function(){
   var b=$("off");b.disabled=true;b.textContent="Turning off...";
