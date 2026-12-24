@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Reminders | Kingdom Church 21 Day Fast</title>
+<title>Daily Reminders | Kingdom Fast</title>
 <meta name="description" content="Get the day's focus and scripture each morning of the Kingdom Church fast, on your phone.">
-<meta name="apple-mobile-web-app-title" content="Kingdom Church 21 Day Fast"><meta name="application-name" content="Kingdom Church 21 Day Fast"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Kingdom Fast"><meta name="application-name" content="Kingdom Fast"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -56,7 +56,7 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <div class="warn" id="inapp" hidden>You're inside another app. Open this page in <b>Safari</b> first, then follow the steps.</div>
 <ol><li><span>Tap <b>Share</b>, the square with the arrow pointing up. If you don't see it, tap the <b>three dots</b> first.</span></li>
 <li><span>Tap <b>Add to Home Screen</b>, then <b>Add</b>. If you don't see it, tap <b>View More</b> first.</span></li>
-<li><span>Open <b>Kingdom Church 21 Day Fast</b> from your Home Screen.</span></li>
+<li><span>Open <b>Kingdom Fast</b> from your Home Screen.</span></li>
 <li><span>Tap <b>Turn on reminders</b>, then <b>Allow</b>.</span></li></ol>
 <p class="sm">Your iPhone needs iOS 16.4 or newer. To update, go to Settings, General, Software Update.</p></section>
 
@@ -68,7 +68,7 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <button class="off" id="off" hidden>Turn off reminders</button></section>
 
 <div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
-<p class="foot" id="foot">You can turn reminders off any time. On iPhone, open Kingdom Church 21 Day Fast from your Home Screen. On Android, come back to this page.</p>
+<p class="foot" id="foot">You can turn reminders off any time. On iPhone, open Kingdom Fast from your Home Screen. On Android, come back to this page.</p>
 <dialog id="pop" aria-labelledby="pop-h"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#A8EEF0"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h2 id="pop-h" tabindex="-1" autofocus></h2><p id="pop-p"></p><a class="big" href="./#days">Read the 21 days</a><button class="plain" id="pop-x">Close</button></dialog>
 </main>
@@ -105,7 +105,7 @@ $("off").onclick=async function(){
   try{await limit(OS.User.PushSubscription.optOut(),15000,"off");
     b.hidden=true;$("read").hidden=true;$("on").hidden=false;$("ptap").hidden=true;$("foot").hidden=true;$("onh").innerHTML="Reminders are <em>off.</em>";
     say($("pmsg"),"You won't get any more fast reminders on this phone. Tap the button if you change your mind.");popped=false;tapped=false}
-  catch(x){say($("pmsg"),"That didn't work. Go to your phone's Settings, Notifications, Kingdom Church 21 Day Fast, and turn off Allow Notifications.")}
+  catch(x){say($("pmsg"),"That didn't work. Go to your phone's Settings, Notifications, Kingdom Fast, and turn off Allow Notifications.")}
   b.disabled=false;b.textContent="Turn off reminders"};
 $("pop-x").onclick=function(){$("pop").close()};
 var initErr="",lastErr="";
@@ -115,7 +115,7 @@ function limit(p,ms,name){return Promise.race([p,wait(ms).then(function(){throw 
 $("on").onclick=function(){
   if(ios&&!home){location.hash="iphone";return}
   if(!("Notification" in window)){say($("pmsg"),ios?"This icon was saved without web app mode. Delete it, add it again, and leave Open as Web App on.":"This browser can't send reminders. Open this page in Chrome.");return}
-  if(Notification.permission==="denied"){say($("pmsg"),ios?"Notifications are off. Go to Settings, Notifications, Kingdom Church 21 Day Fast, turn on Allow Notifications, then come back.":"Notifications are blocked for this site. Turn them on in your phone's settings.");return}
+  if(Notification.permission==="denied"){say($("pmsg"),ios?"Notifications are off. Go to Settings, Notifications, Kingdom Fast, turn on Allow Notifications, then come back.":"Notifications are blocked for this site. Turn them on in your phone's settings.");return}
   var b=$("on"),asked;tapped=true;b.disabled=true;b.textContent="Turning on...";$("pmsg").hidden=true;
   try{asked=Notification.requestPermission()}catch(x){asked=Promise.reject(x)}
   finish(asked,b);
