@@ -34,6 +34,7 @@ ol li:before{content:counter(s);font-family:'Bodoni Moda',serif;font-size:36px;l
 .cdl{font-size:16px;text-align:center;margin:0}
 .timer{margin-top:28px}
 .off{display:block;margin:10px auto 0;padding:14px 20px;border:0;background:none;font:500 17px Poppins,sans-serif;color:#0a0a0a;text-decoration:underline;cursor:pointer}
+.help{background:#fff;border-radius:16px;padding:16px 20px;margin-top:16px}.help summary{font-weight:600;cursor:pointer}.help p{margin:10px 0 0}
 .foot{font-size:16px;text-align:center;margin:24px 0 0}
 dialog{border:0;border-radius:28px;padding:34px 26px 26px;width:calc(100% - 40px);max-width:420px;text-align:center;color:#0a0a0a;background:#fff}
 dialog::backdrop{background:rgba(10,10,10,.55)}
@@ -65,6 +66,7 @@ dialog .plain{display:block;width:100%;margin-top:8px;padding:14px;border:0;back
 <button class="big" id="on">Turn on reminders</button>
 <div class="msg" id="pmsg" role="status" hidden></div>
 <a class="big" id="read" href="./#days" style="margin-top:16px" hidden>Read the 21 days</a>
+<details class="help" id="help" hidden><summary>Didn't get a notification?</summary><p id="help-t"></p></details>
 <button class="off" id="off" hidden>Turn off reminders</button></section>
 
 <div class="timer" id="timer"><div class="cd" id="cd" role="timer" aria-live="off"><div><b id="t-d">-</b><span>days</span></div><div><b id="t-h">-</b><span>hours</span></div><div><b id="t-m">-</b><span>min</span></div><div><b id="t-s">-</b><span>sec</span></div></div><p class="cdl" id="cdl">until the fast begins, Monday, January 4</p></div>
@@ -89,7 +91,7 @@ addEventListener("hashchange",show);show();
 function t(){var n=Date.now();if(n<a){var s=Math.floor((a-n)/1000);$("t-d").textContent=Math.floor(s/86400);$("t-h").textContent=Math.floor(s%86400/3600);$("t-m").textContent=Math.floor(s%3600/60);$("t-s").textContent=s%60}
 else{$("cd").hidden=true;$("cdl").textContent=n<z?"Today is Day "+(Math.floor((n-a)/864e5)+1)+" of 21":"Thank you for fasting with us"}}
 t();setInterval(t,1000)})();
-function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("off").hidden=false;$("foot").hidden=true;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
+function done(){var p=OS&&OS.User.PushSubscription;if(p&&p.optedIn&&p.id&&p.token){$("on").hidden=true;$("ptap").hidden=true;$("read").hidden=false;$("off").hidden=false;$("help").hidden=false;$("help-t").innerHTML=ios?"You should get one within a minute of signing up. If not, turn off Focus or Do Not Disturb. Then go to <b>Settings, Notifications, Kingdom Fast</b> and turn on <b>Allow Notifications</b>.":"You should get one within a minute of signing up. If not, turn off Do Not Disturb. Then go to your phone's <b>Settings, Apps, Chrome, Notifications</b> and turn them on. On that same screen, make sure <b>kingdomchurchphx-az.github.io</b> is on too.";$("foot").hidden=true;$("onh").innerHTML="You're <em>registered.</em>";say($("pmsg"),"This phone is registered. Your reminder comes at 6:00 AM each day of the fast, January 4 to 24.");
   if(!popped){popped=true;if(location.hash!=="#android")location.hash="android";popup(tapped)}return true}return false}
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(O){
@@ -103,7 +105,7 @@ function popup(fresh){$("pop-h").textContent=fresh?"You're registered!":"This ph
 $("off").onclick=async function(){
   var b=$("off");b.disabled=true;b.textContent="Turning off...";
   try{await limit(OS.User.PushSubscription.optOut(),15000,"off");
-    b.hidden=true;$("read").hidden=true;$("on").hidden=false;$("ptap").hidden=true;$("foot").hidden=true;$("onh").innerHTML="Reminders are <em>off.</em>";
+    b.hidden=true;$("read").hidden=true;$("help").hidden=true;$("on").hidden=false;$("ptap").hidden=true;$("foot").hidden=true;$("onh").innerHTML="Reminders are <em>off.</em>";
     say($("pmsg"),"You won't get any more fast reminders on this phone. Tap the button if you change your mind.");popped=false;tapped=false}
   catch(x){say($("pmsg"),"That didn't work. Go to your phone's Settings, Notifications, Kingdom Fast, and turn off Allow Notifications.")}
   b.disabled=false;b.textContent="Turn off reminders"};
