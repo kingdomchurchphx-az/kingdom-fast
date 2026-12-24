@@ -84,7 +84,8 @@ OneSignalDeferred.push(async function(O){
   try{await O.init({appId:APP,serviceWorkerPath:"/kingdom-fast/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/kingdom-fast/"},promptOptions:{slidedown:{prompts:[]}}})}catch(x){initErr="init "+String(x&&x.message||x);return}
   OS=O;O.User.PushSubscription.addEventListener("change",done);done();
 });
-var initErr="";
+var initErr="",lastErr="";
+["error","warn"].forEach(function(k){var o=console[k];console[k]=function(){try{lastErr=[].map.call(arguments,function(a){return a&&a.message||(typeof a==="string"?a.replace(/%c|color:[^;]*;?/g,""):"")}).join(" ").trim().slice(0,110)||lastErr}catch(x){}return o.apply(console,arguments)}});
 function wait(ms){return new Promise(function(k){setTimeout(k,ms)})}
 function limit(p,ms,name){return Promise.race([p,wait(ms).then(function(){throw new Error(name+" timed out")})])}
 $("on").onclick=function(){
@@ -102,10 +103,10 @@ async function finish(asked,b){
     if(r!=="granted"){say($("pmsg"),"You need to tap Allow for reminders to work. Tap the button to try again.");return}
     step="loading";for(var i=0;i<40&&!OS;i++)await wait(500);
     if(!OS)throw new Error(initErr||"not loaded");
-    step="signup";await limit(OS.User.PushSubscription.optIn(),25000,"signup");
+    step="signup";if(!done()){await limit(OS.Notifications.requestPermission(),30000,"signup");if(!OS.User.PushSubscription.optedIn)await limit(OS.User.PushSubscription.optIn(),10000,"optin")}
     step="confirm";for(var j=0;j<40&&!done();j++)await wait(500);
-    if(!done())throw new Error("no id");
-  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,90)+")")}
+    if(!done())throw new Error("no id"+(lastErr?", "+lastErr:""));
+  }catch(x){say($("pmsg"),"That didn't finish. Close this, open it again, and tap the button once more. ("+step+": "+String(x&&x.message||x).slice(0,150)+", v3)")}
   finally{b.disabled=false;b.textContent="Turn on reminders"}
 }
 </script></body></html>
